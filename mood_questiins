@@ -1,0 +1,65 @@
+import random
+from datetime import datetime
+
+# Question pools for different moods
+anxious = [
+    "Would you rather spend a quiet day reading or a quiet day walking outside?",
+    "Would you rather always know what people think of you or never know?",
+    "Would you rather have one true friend or many casual ones?",
+    "Would you rather live somewhere peaceful but isolated or busy but connected?",
+    "Would you rather face your fears slowly or all at once?",
+]
+
+bored = [
+    "Would you rather have a pet dragon or a pet dinosaur?",
+    "Would you rather explore space or the deep ocean?",
+    "Would you rather be able to fly or be invisible?",
+    "Would you rather live in a castle or a treehouse?",
+    "Would you rather time travel to the past or the future?",
+]
+
+hyped = [
+    "Would you rather win a million dollars or a lifetime supply of your favorite food?",
+    "Would you rather be a famous singer or a famous athlete?",
+    "Would you rather throw the best party ever or attend it?",
+    "Would you rather have a superpower that only works on weekends?",
+    "Would you rather dance on stage in front of thousands or sing your heart out alone?",
+]
+
+# Map moods to their question lists
+pools = {
+    "anxious": anxious,
+    "bored": bored,
+    "hyped": hyped,
+}
+
+log = []
+
+print("Welcome to Mood Questions!\n")
+
+while True:
+    mood = input("How are you feeling? (anxious / bored / hyped): ").strip().lower()
+
+    if mood not in pools:
+        print("Try again — type anxious, bored, or hyped.\n")
+        continue
+
+    question = random.choice(pools[mood])
+    print(f"\n{question}\n")
+
+    # Log the entry
+    log.append({
+        "mood": mood,
+        "question": question,
+        "time": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    })
+
+    again = input("Another one? (yes/no): ").strip().lower()
+    if again != "yes":
+        break
+    print()
+
+# Show the history
+print("\n--- Your Mood Log ---")
+for entry in log:
+    print(f"[{entry['time']}] Mood: {entry['mood']} → {entry['question']}")
